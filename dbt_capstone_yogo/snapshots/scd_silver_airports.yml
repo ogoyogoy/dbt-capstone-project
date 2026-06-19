@@ -1,0 +1,15 @@
+snapshots:
+  - name: scd_silver_airports
+    relation: source('airstats', 'airports')
+    config:
+      schema: snapshots
+      unique_key: id
+      strategy: check
+      check_cols: all
+  - name: scd_silver_runways
+    relation: source('airstats', 'runways')
+    config:
+      schema: snapshots
+      unique_key: id
+      strategy: check
+      check_cols: all

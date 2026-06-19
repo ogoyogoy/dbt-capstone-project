@@ -1,0 +1,39 @@
+models:
+  - name: silver_airport_comments
+    description: "User-submitted comments about airports, loaded incrementally"
+    columns:
+      - name: comment_id
+        description: "Unique identifier for the comment"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: airport_ident
+        description: "Reference to the airport being commented on"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('silver_airports')
+                field: airport_ident
+              config:
+                severity: warn
+      - name: comment_timestamp
+        description: "When the comment was posted"
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_of_type:
+              arguments:
+                column_type: timestamp_ntz
+      - name: member_nickname
+        description: "Username of the commenter. Unknown users are marked as __UNKNOWN__"
+
+      - name: comment_subject
+        description: "Subject line of the comment"
+
+      - name: comment_body
+        description: "Full text of the comment"
+        data_tests:
+          - not_null
+
+      - name: loaded_at
+        description: "Timestamp when the record was loaded into the silver layer"
