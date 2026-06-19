@@ -1,0 +1,55 @@
+models:
+  - name: silver_airports
+    description: '{{ doc("silver_airports_description") }}'
+    columns:
+      - name: airport_ident
+        description: "Unique ICAO identifier for the airport"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: airport_type
+        description: '{{ doc("airport_type_description") }}'
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - small_airport
+                  - medium_airport
+                  - large_airport
+                  - heliport
+                  - seaplane_base
+                  - balloonport
+                  - closed
+
+      - name: airport_name
+        description: "Official name of the airport"
+        data_tests:
+          - not_null
+
+      - name: airport_lat
+        description: "Latitude coordinate in decimal degrees"
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: -90
+                max_value: 90
+
+      - name: airport_long
+        description: "Longitude coordinate in decimal degrees"
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: -180
+                max_value: 180
+      - name: continent
+        description: "Continent code where the airport is located"
+
+      - name: iso_country
+        description: "ISO country code"
+
+      - name: iso_region
+        description: "ISO region code"
+      
+  
